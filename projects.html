@@ -846,6 +846,11 @@
         .sl-pill{ animation:none; }
         .sl-plate, .sl-pill, .sl-check{ transition:none; }
     }
+
+    /* Middle Ear: video clip(s) in place of the workflow diagram */
+    .ear-clips{ display:flex; flex-wrap:wrap; justify-content:center; gap:1.4rem; margin:2.8rem auto 0; }
+    .ear-clip{ padding:10px; border-radius:20px; background:rgba(255,255,255,0.78); border:1px solid var(--line); box-shadow:0 16px 36px rgba(44,79,143,0.10); line-height:0; max-width:100%; }
+    .ear-clip iframe{ display:block; max-width:100%; border-radius:12px; }
 </style>
 </head>
 <body class="antialiased text-gray-800">
@@ -927,72 +932,10 @@
             <div class="el-dots" id="el-dots" role="group" aria-label="Choose a screenshot"></div>
         </div>
 
-        <!-- animated research workflow: 4 stages, current flows along the spine and down each column -->
-        <div class="wf-diagram">
-            <div class="wf-title">System Workflow &middot; AI-Assisted Diagnosis for Middle Ear Disease</div>
-
-            <div class="wf-spine">
-                <div class="wf-spine-line"></div>
-                <div class="wf-spine-node" style="--wf-accent:#2563eb; --wf-accent-rgb:37,99,235;">1</div>
-                <div class="wf-spine-node" style="--wf-accent:#16a34a; --wf-accent-rgb:22,163,74;">2</div>
-                <div class="wf-spine-node" style="--wf-accent:#d97706; --wf-accent-rgb:217,119,6;">3</div>
-                <div class="wf-spine-node" style="--wf-accent:#dc2626; --wf-accent-rgb:220,38,38;">4</div>
-            </div>
-
-            <div class="wf-cols">
-                <div class="wf-col wf-col-1">
-                    <div class="wf-col-header">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
-                        <span>Data Ingestion &amp;<br>Curation Pipeline</span>
-                    </div>
-                    <div class="wf-col-body">
-                        <div class="wf-box"><strong>Otoscopic Image Collection</strong><span>Extracted from the hospital's UI system.</span></div>
-                        <div class="wf-connector"></div>
-                        <div class="wf-box"><strong>Quality Control &amp; Filtering</strong><span>Manual filtering to exclude poor-quality images; physician review to label disease types.</span></div>
-                    </div>
-                </div>
-
-                <div class="wf-col wf-col-2">
-                    <div class="wf-col-header">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
-                        <span>Model Benchmarking &amp;<br>Prompt Engineering</span>
-                    </div>
-                    <div class="wf-col-body">
-                        <div class="wf-box"><strong>CNN Model Benchmarking</strong><span>Evaluated CNN architectures to identify the highest-accuracy classifier.</span></div>
-                        <div class="wf-connector"></div>
-                        <div class="wf-box"><strong>Multimodal Prompt Engineering</strong><span>Azure OpenAI GPT-4 Vision, prompted to evaluate and classify across ten disease categories.</span></div>
-                    </div>
-                </div>
-
-                <div class="wf-col wf-col-3">
-                    <div class="wf-col-header">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                        <span>MVC-Based System<br>Architecture</span>
-                    </div>
-                    <div class="wf-col-body">
-                        <div class="wf-box"><strong>View Layer</strong><span>Hospital UI interface for image upload and result display.</span></div>
-                        <div class="wf-connector"></div>
-                        <div class="wf-box"><strong>Controller &amp; Model Layers</strong><span>Back-end data processing wired to the AI models via the Azure OpenAI API.</span></div>
-                    </div>
-                </div>
-
-                <div class="wf-col wf-col-4">
-                    <div class="wf-col-header">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                        <span>Clinical Inference &amp;<br>Diagnostic Output</span>
-                    </div>
-                    <div class="wf-col-body">
-                        <div class="wf-box"><strong>Disease Classification</strong><span>Ten target middle-ear conditions, returned to the clinician's UI.</span></div>
-                        <div class="wf-connector"></div>
-                        <div class="wf-box"><strong>MVC-Delivered Report</strong><span>Diagnostic support surfaced back through the hospital's front-end application.</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="wf-footer">
-                <span>End-to-end pipeline</span>
-                <span class="wf-footer-line"></span>
-                <span>Otoscopic image &rarr; AI-assisted diagnosis</span>
+        <!-- the system in action: Pinterest clip (add more <iframe>s inside .ear-clips to show them side by side) -->
+        <div class="ear-clips">
+            <div class="ear-clip">
+                <iframe src="https://assets.pinterest.com/ext/embed.html?id=1065312486883311829" height="295" width="345" frameborder="0" scrolling="no" loading="lazy" title="Middle ear AI system clip"></iframe>
             </div>
         </div>
     </section>
