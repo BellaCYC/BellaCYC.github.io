@@ -849,8 +849,14 @@
 
     /* Middle Ear: video clip(s) in place of the workflow diagram */
     .ear-clips{ display:flex; flex-wrap:wrap; justify-content:center; gap:1.4rem; margin:2.8rem auto 0; }
-    .ear-clip{ padding:10px; border-radius:20px; background:rgba(255,255,255,0.78); border:1px solid var(--line); box-shadow:0 16px 36px rgba(44,79,143,0.10); line-height:0; max-width:100%; }
-    .ear-clip iframe{ display:block; max-width:100%; border-radius:12px; }
+    .ear-clip{ position:relative; width:min(760px, 100%); padding:10px; border-radius:20px; background:rgba(255,255,255,0.78); border:1px solid var(--line); box-shadow:0 16px 36px rgba(44,79,143,0.10); line-height:0; cursor:zoom-in; transition:transform .3s ease, box-shadow .3s ease; }
+    .ear-clip:hover{ transform:translateY(-3px); box-shadow:0 22px 44px rgba(44,79,143,0.16); }
+    .ear-clip:focus-visible{ outline:2px solid var(--ear-accent); outline-offset:3px; }
+    .ear-clip video{ display:block; width:100%; aspect-ratio:16/9; border-radius:12px; background:#0b1220; object-fit:cover; }
+    .ear-clip-hint{ position:absolute; right:22px; bottom:22px; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(15,23,42,0.55); color:#fff; opacity:0; transition:opacity .25s ease; }
+    .ear-clip-hint svg{ width:16px; height:16px; }
+    .ear-clip:hover .ear-clip-hint, .ear-clip:focus-visible .ear-clip-hint{ opacity:1; }
+    #lightbox-stage .lb-video video{ width:100%; height:100%; display:block; background:#000; }
 </style>
 </head>
 <body class="antialiased text-gray-800">
@@ -932,10 +938,11 @@
             <div class="el-dots" id="el-dots" role="group" aria-label="Choose a screenshot"></div>
         </div>
 
-        <!-- the system in action: Pinterest clip (add more <iframe>s inside .ear-clips to show them side by side) -->
+        <!-- the system in action: plays silently on its own; click to watch it larger with sound -->
         <div class="ear-clips">
-            <div class="ear-clip">
-                <iframe src="https://assets.pinterest.com/ext/embed.html?id=1065312486883311829" height="295" width="345" frameborder="0" scrolling="no" loading="lazy" title="Middle ear AI system clip"></iframe>
+            <div class="ear-clip" id="ear-clip" role="button" tabindex="0" aria-label="Play the clinical simulation video larger, with sound">
+                <video id="ear-clip-video" src="middle-ear-clinical-simulation.mp4" poster="middle-ear-clinical-simulation.jpg" muted loop playsinline preload="metadata"></video>
+                <span class="ear-clip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
             </div>
         </div>
     </section>
@@ -2168,6 +2175,7 @@ window.RingDemo = (function(){
         img.src = src; img.alt = alt || ''; img.referrerPolicy = 'no-referrer';
         open(''); stage.appendChild(img);
     };
+    window.openLightboxHTML = function(html){ open(html); };
     function openVideo(id){
         // opened by a click, so it starts with sound and full controls
         open('<div class="lb-video"><iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1" title="Rehab training video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>');
@@ -2796,6 +2804,29 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
             block.classList.toggle('offscreen', !vis);
             if(vis && !shown){ shown = true; setTimeout(function(){ setOpen(true); }, 1100); }
         }, { threshold:0.45 }).observe(desk);
+    }
+})();
+</script>
+<script>
+/* ================= Middle Ear: clinical simulation clip ================= */
+(function(){
+    var card = document.getElementById('ear-clip'), v = document.getElementById('ear-clip-video'), lb = document.getElementById('lightbox');
+    if(!card || !v) return;
+    var onScreen = false, big = false;
+    function sync(){ if(onScreen && !big){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } else v.pause(); }
+    if('IntersectionObserver' in window){
+        new IntersectionObserver(function(en){ onScreen = en[0].isIntersecting; sync(); }, { threshold:0.3 }).observe(card);
+    } else { onScreen = true; sync(); }
+    function openBig(){
+        if(!window.openLightboxHTML) return;
+        big = true; sync();
+        window.openLightboxHTML('<div class="lb-video"><video src="' + v.getAttribute('src') + '" controls autoplay playsinline></video></div>');
+    }
+    card.addEventListener('click', openBig);
+    card.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openBig(); } });
+    // when the large viewer closes, the preview picks up again
+    if(lb && 'MutationObserver' in window){
+        new MutationObserver(function(){ if(big && !lb.classList.contains('open')){ big = false; sync(); } }).observe(lb, { attributes:true, attributeFilter:['class'] });
     }
 })();
 </script>
